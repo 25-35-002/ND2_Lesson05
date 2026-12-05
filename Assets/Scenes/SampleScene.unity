@@ -309,7 +309,7 @@ MonoBehaviour:
   _bulletprefab: {fileID: 5986324540215289007, guid: 213fc1e9844ad924b83136e2be2bc2c4, type: 3}
   _shotPointL: {fileID: 1006188893}
   _shotPointR: {fileID: 1603619234}
-  _shotpower: 10
+  _shotpower: 1000
 --- !u!1 &386464538
 GameObject:
   m_ObjectHideFlags: 0
@@ -327,7 +327,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &386464539
 Transform:
   m_ObjectHideFlags: 0
@@ -944,7 +944,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spawner
   _prefab: {fileID: 2933561306940229778, guid: 7dc91b26886b5684e945ae561708aa67, type: 3}
-  _spawnInterval: 2
+  _spawnInterval: 0.5
   _rangeX: 6
   _rangeZ: 6
 --- !u!4 &1495984374
