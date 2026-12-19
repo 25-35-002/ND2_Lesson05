@@ -1,4 +1,4 @@
-
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -27,10 +27,19 @@ public class Player : MonoBehaviour
     [SerializeField] private Transform _shotPointL; //左の発射位置
     [SerializeField] private Transform _shotPointR; //右の発射位置
     [SerializeField] private float _shotpower;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    [Header("* * * エフェクト設定 * * *")]
+    [SerializeField] private GameObject _shotFlashPrefab;
+
+    [Header("* * * 音源設定 * * *")]
+    [SerializeField] private AudioClip _shotSound;
+
+    private PostProcesMnager _PostProcesMnager;
+
     void Start()
     {
-
+        _PostProcesMnager =
+            GameObject.FindAnyObjectByType<PostProcesMnager>();
     }
 
     // Update is called once per frame
@@ -112,6 +121,46 @@ public class Player : MonoBehaviour
             bulletRbR.AddForce(_shotPointR.forward * _shotpower, ForceMode.Impulse);
 
             Destroy(bulletR, 5.0f);
+
+            //ビネットエフェクトを動かす
+            StartCoroutine(VignetteEffect());
+
+            //射撃エフェクトの複製(左)
+            GameObject shotFlashL = Instantiate(_shotFlashPrefab, _shotPointL.position, _shotPointL.rotation);
+            //射撃エフェクトの複製(右)
+            GameObject shotFlashR = Instantiate(_shotFlashPrefab, _shotPointR.position, _shotPointR.rotation);
+
+            Destroy(shotFlashL.gameObject, 0.5f);
+
+            //射撃音の再生
+            if (_shotSound != null)
+            {
+                AudioSource.PlayClipAtPoint(_shotSound, _shotPointL.position);
+            }
+        }
+    }
+
+    private IEnumerator VignetteEffect()
+    {
+        if (_PostProcesMnager == null)
+        {
+            Debug.LogError($"_PostProcesMnager を設定してください");
+            yield break;     //エラー文を出して終了。
+        }
+
+        //ビネットを強くする
+        for (float str = 0; str <= 0.5f; str += Time.deltaTime)
+        {
+            _PostProcesMnager.SetVignetteIntensity(str);
+        }
+
+        //待ち時間
+        yield return new WaitForSeconds(0.3f);
+
+        //ビネットを弱くする
+        for (float str = 0.5f; 0<= str; str -= Time.deltaTime)
+        {
+            _PostProcesMnager.SetVignetteIntensity(str);
         }
     }
 }
